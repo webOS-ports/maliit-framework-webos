@@ -298,6 +298,11 @@ void MInputMethodHost::setSpellingSuggestions(const QString &word, const QString
     pluginManager->setSpellingSuggestions(word, suggestions, canLearn);
 }
 
+void MInputMethodHost::setHardwareCapsLock(bool locked)
+{
+    pluginManager->setHardwareCapsLock(locked);
+}
+
 int MInputMethodHost::instanceId() const
 {
     return MImGlobalSettings::instance()->getInstanceId();

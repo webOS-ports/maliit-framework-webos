@@ -164,6 +164,10 @@ public:
      */
     QVariantMap hardwareKeyFaceDigits() const;
 
+    //! \brief Whether the physical keyboard's Caps Lock is on, as the active
+    //!        plugin reports it. False unless one has said so.
+    bool hardwareCapsLock() const;
+
     //! \brief The misspelled word the caret is in, empty when it is in none.
     QString spellingWord() const;
 
@@ -204,6 +208,9 @@ public Q_SLOTS:
 
     //! \brief Records the digits the active plugin read off the key faces.
     void setHardwareKeyFaceDigits(const QVariantMap &digits);
+
+    //! \brief Records whether the active plugin has Caps Lock on.
+    void setHardwareCapsLock(bool locked);
 
     //! \brief Records the misspelling at the caret, as the active plugin sees it.
     void setSpellingSuggestions(const QString &word, const QStringList &suggestions, bool canLearn);
