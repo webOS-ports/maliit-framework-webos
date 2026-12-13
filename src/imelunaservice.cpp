@@ -821,6 +821,9 @@ QJsonObject IMELunaService::getKeyboardStatusJson() const
     hardware.insert("keypadCounts", m_pluginManager->telephoneKeypadCounts());
     hardware.insert("keyFaceDigits",
                     QJsonObject::fromVariantMap(m_pluginManager->hardwareKeyFaceDigits()));
+    // Shift tapped twice on a keyboard that has no lamp for it; the shell shows
+    // it in the status bar. Always present, so false is an answer.
+    hardware.insert("capsLock", m_pluginManager->hardwareCapsLock());
 
     status.insert("hardwareKeyboard", hardware);
     status.insert("onScreenKeyboardForced", m_pluginManager->onScreenKeyboardForced());

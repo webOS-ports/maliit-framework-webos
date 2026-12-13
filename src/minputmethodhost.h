@@ -115,6 +115,7 @@ public:
     virtual void setHardwareKeyboardLayout(const QString &layout);
     virtual void setHardwareKeyFaceDigits(const QVariantMap &digits);
     virtual void setSpellingSuggestions(const QString &word, const QStringList &suggestions, bool canLearn);
+    virtual void setHardwareCapsLock(bool locked);
     // \reimp_end
 
 private:

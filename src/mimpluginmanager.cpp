@@ -1677,6 +1677,26 @@ void MIMPluginManager::setHardwareKeyFaceDigits(const QVariantMap &digits)
     Q_EMIT hardwareKeyboardStatusChanged();
 }
 
+bool MIMPluginManager::hardwareCapsLock() const
+{
+    Q_D(const MIMPluginManager);
+
+    return d->pluginCapsLock;
+}
+
+void MIMPluginManager::setHardwareCapsLock(bool locked)
+{
+    Q_D(MIMPluginManager);
+
+    // Called for every level key of the keyboard; only a change goes out.
+    if (d->pluginCapsLock == locked)
+        return;
+
+    d->pluginCapsLock = locked;
+
+    Q_EMIT hardwareKeyboardStatusChanged();
+}
+
 QString MIMPluginManager::spellingWord() const
 {
     Q_D(const MIMPluginManager);

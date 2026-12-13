@@ -437,6 +437,20 @@ public:
      */
     virtual bool lowercasePreferred(bool &valid) { valid = false; return false; }
 
+    /*!
+     * \brief Tells the framework whether the physical keyboard's Caps Lock is on.
+     *
+     * A physical keyboard has no Shift key on the screen to light up, and a
+     * phone's has no lamp of its own, so the shell shows the lock in its status
+     * bar. Offered by the plugin because on these keyboards the lock is the
+     * plugin's own - Shift tapped twice - and not a modifier the compositor
+     * knows about.
+     *
+     * After lowercasePreferred() for the reason given there. Not pure, and a
+     * no-op by default.
+     */
+    virtual void setHardwareCapsLock(bool locked) { Q_UNUSED(locked); }
+
 private:
     Q_DISABLE_COPY(MAbstractInputMethodHost)
     Q_DECLARE_PRIVATE(MAbstractInputMethodHost)

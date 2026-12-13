@@ -202,6 +202,9 @@ public:
     //! What the active plugin says is printed on the key faces; see
     //! MIMPluginManager::setHardwareKeyFaceDigits().
     QVariantMap pluginKeyFaceDigits;
+    //! Whether the active plugin has the physical keyboard's Caps Lock on; see
+    //! MIMPluginManager::setHardwareCapsLock().
+    bool pluginCapsLock = false;
     //! The misspelling at the caret the active plugin reported, and its
     //! suggestions; see MIMPluginManager::setSpellingSuggestions().
     QString pluginSpellingWord;
